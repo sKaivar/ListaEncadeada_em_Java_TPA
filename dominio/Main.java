@@ -5,16 +5,19 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Scanner;
+import java.util.Comparator;
 
 import arvorebinaria.ArvoreBinaria;
+import comparadores.AlunoComparatorMatricula;
 import colecao.IColecao;
-import lstencadeada.ListaEncadeada;
+
 
 
 public class Main {
     public static void main(String[] args ){
         Scanner s = new Scanner(System.in).useLocale(Locale.US);
-        IColecao<Aluno> lstA = new ListaEncadeada<>();
+        Comparator<Aluno> comparator = new comparadores.AlunoComparatorMatricula();
+        IColecao<Aluno> lstA = new ArvoreBinaria<>(comparator);
         int op = 0;
 
         while (op != 6){

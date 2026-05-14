@@ -167,4 +167,24 @@ public class ArvoreBinaria<T> extends ArvoreBinariaBase<T>  {
     public int quantidadeNos(){
         return this.tamNo;
     }
+
+    public T folhaMaisDistante() {
+        return folhaMaisDistanteRecursivo(this.raiz);
+    }
+
+    private T folhaMaisDistanteRecursivo(No<T> no) {
+        if (no == null) {
+            return null;
+        }
+        if (no.getEsquerda() == null && no.getDireita() == null) {
+            return no.getValor();
+        }
+        int altEsq = calcularAltura(no.getEsquerda());
+        int altDir = calcularAltura(no.getDireita());
+        if (altEsq >= altDir) {
+            return folhaMaisDistanteRecursivo(no.getEsquerda()); 
+        }else {
+            return folhaMaisDistanteRecursivo(no.getDireita());
+        }
+    }
 }    
