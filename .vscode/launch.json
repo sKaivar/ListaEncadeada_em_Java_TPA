@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "dominio.Main",
+            "vmArgs": "-Xss64m"
+        },
+        {
+            "type": "java",
+            "name": "MainAVL",
+            "request": "launch",
+            "mainClass": "dominio.MainAVL",
+            "vmArgs": "-Xss64m"
+        }
+    ]
+}
