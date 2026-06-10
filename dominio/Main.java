@@ -1,16 +1,15 @@
 package dominio;
 
+import arvorebinaria.ArvoreAVL;
+import arvorebinaria.ArvoreBinaria;
+import colecao.IColecao;
+import comparadores.AlunoComparatorMatricula;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.Locale;
 import java.util.Scanner;
-
-import arvorebinaria.ArvoreAVL;
-import arvorebinaria.ArvoreBinaria;
-import colecao.IColecao;
-import comparadores.AlunoComparatorMatricula;
 
 public class Main {
     public static void main(String[] args) {
@@ -22,7 +21,7 @@ public class Main {
         System.out.println("2. Arvore AVL");
         System.out.print("Opcao: ");
 
-        IColecao<Aluno> colecao;
+        IColecao<Aluno> colecao = null;
         int tipo = 0;
         try {
             tipo = s.nextInt();
@@ -34,9 +33,15 @@ public class Main {
         if (tipo == 2) {
             colecao = new ArvoreAVL<>(comparator);
             System.out.println("Usando Arvore AVL.\n");
-        } else {
+        }
+        if (tipo == 1) {
             colecao = new ArvoreBinaria<>(comparator);
             System.out.println("Usando Arvore Binaria (BST).\n");
+        }
+        if (tipo != 1 && tipo != 2) {
+            System.out.println("Erro. Digite um número válido.\n");
+            s.close();
+            return;
         }
 
         int op = 0;
@@ -68,35 +73,47 @@ public class Main {
                     System.out.print("Nota: ");
                     double nota = s.nextDouble();
                     s.nextLine();
-                    colecao.adicionar(new Aluno(nome, mat, nota));
-                    System.out.println("Aluno adicionado com sucesso.");
+                    if (colecao != null) {
+                        colecao.adicionar(new Aluno(nome, mat, nota));
+                        System.out.println("Aluno adicionado com sucesso.");
+                    } else {
+                        System.out.println("Erro: colecao nao inicializada.");
+                    }
                     break;
                 }
                 case 2:
                     System.out.print("Matricula: ");
                     String Pmat = s.nextLine();
-                    Aluno result = colecao.pesquisar(new Aluno("", Pmat, 0.0));
-                    if (result != null) {
-                        System.out.println("Dados do aluno: " + result);
+                    if (colecao != null) {
+                        Aluno result = colecao.pesquisar(new Aluno("", Pmat, 0.0));
+                        if (result != null) {
+                            System.out.println("Dados do aluno: " + result);
+                        } else {
+                            System.out.println("Matricula nao encontrada.");
+                        }
                     } else {
-                        System.out.println("Matricula nao encontrada.");
+                        System.out.println("Erro: colecao nao inicializada.");
                     }
                     break;
 
                 case 3:
                     System.out.print("Entre com a matricula a ser deletada: ");
                     String Dmat = s.nextLine();
-                    if (colecao.remover(new Aluno("", Dmat, 0.0))) {
-                        System.out.println("Matricula deletada.");
+                    if (colecao != null) {
+                        if (colecao.remover(new Aluno("", Dmat, 0.0))) {
+                            System.out.println("Matricula deletada.");
+                        } else {
+                            System.out.println("A matricula nao foi encontrada.");
+                        }
                     } else {
-                        System.out.println("A matricula nao foi encontrada.");
+                        System.out.println("Erro: colecao nao inicializada.");
                     }
                     break;
 
                 case 4:
                     System.out.println("******************************");
                     System.out.println("***LISTA COMPLETA DE ALUNOS***");
-                    if (colecao.quantidadeNos() == 0) {
+                    if (colecao.quantidadeNos() == 0 || colecao == null) {
                         System.out.println("Nenhum aluno matriculado.");
                     } else {
                         System.out.println(colecao.toString());
@@ -108,7 +125,7 @@ public class Main {
                     System.out.print("Digite o caminho do arquivo: ");
                     String arq = s.nextLine();
 
-                    long inicio = System.currentTimeMillis();
+                    long inicio = System.nanoTime();
 
                     try (BufferedReader br = new BufferedReader(new FileReader(arq))) {
                         String linha;
@@ -118,13 +135,13 @@ public class Main {
                                 String mat = dados[0].trim();
                                 String nome = dados[1].trim();
                                 double nota = Double.parseDouble(dados[2].trim());
-                                colecao.adicionar(new Aluno(mat, nome, nota));
+                                colecao.adicionar(new Aluno(nome, mat, nota));
                             }
                         }
-                        long fim = System.currentTimeMillis();
-                        System.out.println("Arquivo carregado.");
-                        System.out.println("Total de alunos: " + colecao.quantidadeNos());
-                        System.out.println("Tempo total de leitura: " + (fim - inicio) + " ms");
+                    long fim = System.nanoTime();
+                    System.out.println("Arquivo carregado.");
+                    System.out.println("Total de alunos: " + colecao.quantidadeNos());
+                    System.out.println("Tempo: " + (fim - inicio) + " ns");
                     } catch (IOException e) {
                         System.out.println("Erro ao ler arquivo: " + e.getMessage());
                         break;

@@ -3,16 +3,30 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Main",
+            "name": "MainTreeMap",
             "request": "launch",
-            "mainClass": "dominio.Main",
-            "vmArgs": "-Xss64m"
+            "mainClass": "dominio.MainTreeMap",
+            "projectName": "ListaEncadeada_em_Java_TPA_36328cb8"
         },
         {
             "type": "java",
-            "name": "MainAVL",
+            "name": "GeradorOrdenado",
             "request": "launch",
-            "mainClass": "dominio.MainAVL",
+            "mainClass": "dominio.GeradorOrdenado",
+            "projectName": "ListaEncadeada_em_Java_TPA_36328cb8"
+        },
+        {
+            "type": "java",
+            "name": "GeradorDegenerado",
+            "request": "launch",
+            "mainClass": "dominio.GeradorDegenerado",
+            "projectName": "ListaEncadeada_em_Java_TPA_36328cb8"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "dominio.Main",
             "vmArgs": "-Xss64m"
         }
     ]
